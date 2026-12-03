@@ -1,5 +1,5 @@
 """
-Original quesiton: https://leetcode.com/problems/maximum-score-of-non-overlapping-intervals
+Original question: https://leetcode.com/problems/maximum-score-of-non-overlapping-intervals
 
 #TODO: Need to clean up. Really untidy
 """
