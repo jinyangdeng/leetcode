@@ -18,14 +18,14 @@ def search_string(strings, target):
                     break
                 rrange += 1
 
-        print(mid, left, right)
-
         # My replacement failed to find a new mid
         if strings[mid] == "":
             return -1
 
         # Mistake: I didn't cater for this edge case, because
-        # if 
+        # what if ["", "apple"], "apple"?
+        # my mid will go to 1, which is my right
+        # later on, I will set to right = mid, and that's how we get stuck in a loop
         if mid == right:
             left = mid
             break
