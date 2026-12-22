@@ -1,6 +1,7 @@
 """
 Original problem: https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree
 Part of Blind 75
+Part of https://leetcode.com/problem-list/binary-search-tree
 """
 
 
