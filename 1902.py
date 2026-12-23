@@ -1,31 +1,23 @@
 """
 Original problem: https://leetcode.com/problems/depth-of-bst-given-insertion-order
 Part of https://leetcode.com/problem-list/binary-search-tree
+Worth re-doing
+值得注意的是，我们要避免 simulate，因为 order <= 100_000
+一旦碰到 strictly increasing / decreasing，就会搞成 O(n^2) time complexity
 """
+
+from sortedcontainers import SortedList
+
 
 class Solution:
     def maxDepthBST(self, order: list[int]) -> int:
-        N = len(order)
-        nextBigger = [N] * N
-        stack = []
-        for idx, num in enumerate(order):
-            while stack and stack[-1][1] < num:
-                prevIdx, _ = stack.pop()
-                nextBigger[prevIdx] = idx
-            stack.append([idx, num])
+        sl = SortedList([[0, 0], [float('inf'), 0]])
 
-        nextBiggerByVal = dict()
-        for idx, num in enumerate(order):
-            nextBiggerByVal[num] = nextBigger[idx] 
+        res = 0
+        for num in order:
+            idx = sl.bisect_left([num, -1])
+            depth = max(sl[idx - 1][1], sl[idx][1]) + 1
+            res = max(res, depth)
+            sl.add([num, depth])
 
-
-        def helper(left, right):
-            if left > right:
-                return 0
-            if left == right:
-                return 1
-            node_val = order[left]
-            return 1 + max(helper(left + 1, nextBiggerByVal[node_val] - 1),
-                           helper(nextBiggerByVal[node_val], right))
-        return helper(0, N - 1)
-        
+        return res
