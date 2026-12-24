@@ -6,10 +6,10 @@ Part of Blind 75
 
 class Solution:
     def climbStairs(self, n: int) -> int:
-        dp = [0] * (n+1)
-        dp[0] = 1
-        for i in range(n):
-            dp[i + 1] += dp[i]
-            if i + 2 <= n:
-                dp[i+2] += dp[i]
-        return dp[-1]
+        curr, one_step, two_step = 1, 0, 0
+        for _ in range(n):
+            one_step += curr
+            two_step += curr
+            curr, one_step, two_step = one_step, two_step, 0
+
+        return curr
