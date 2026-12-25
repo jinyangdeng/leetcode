@@ -3,11 +3,15 @@
     "editor.quickSuggestions": {
       "comments": "off",
       "strings": "off",
-      "other": "off"
+      "other": "on"
     },
-    "editor.suggestOnTriggerCharacters": false,
+    "editor.suggestOnTriggerCharacters": true,
     "editor.wordBasedSuggestions": "off",
     "editor.parameterHints.enabled": false,
     "editor.inlineSuggest.enabled": false
+  },
+  "github.copilot.enable": {
+    "*": true,
+    "python": false
   }
 }
