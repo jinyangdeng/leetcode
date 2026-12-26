@@ -17,7 +17,7 @@ class Solution:
             return minLength + 1
         return -1
 
-    # A Rabin-Karp implementation
+    # A Rabin Karp implementation
     def containsRK(self, original: str, target: str) -> bool:
         MOD = 1_000_000_007
         TARGET_LENGTH = len(target)
